@@ -9,6 +9,7 @@ import {
   useSessionStore,
   type SessionUser,
 } from "@/global-states/session-store";
+import { resetSessionStores } from "@/global-states/reset-stores";
 
 function getInitial(user: SessionUser): string {
   const source = user.name || user.email || user.phone || "";
@@ -94,6 +95,8 @@ export function useSiteHeader() {
         removeItem(STORAGE_KEYS.accessToken);
         removeItem(STORAGE_KEYS.refreshToken);
         clearSession();
+        /* Xoá PII hồ sơ/đặt chỗ của phiên vừa kết thúc */
+        resetSessionStores();
         router.push("/");
       },
     });

@@ -295,25 +295,51 @@ thái tương tác (disabled, focus, chọn), (c) responsive tối thiểu 320 /
   tên thành phố/tỉnh/huyện (ưu tiên `city`); `undefined`/`[]`; tên rỗng; khác
   hoa thường; `tomorrowISO` qua ranh giới tháng/năm.
 - `chi-tiet-chuyen/_utils/to-seat-layout.ts` — ghế trùng toạ độ, lưới lệch, ghế
-  khuyết; tầng/ghế rỗng.
+  khuyết; tầng/ghế rỗng; mã ghế cột 0 (`A00`) phải bị bỏ, không đặt nhầm vào ô
+  lối đi (BUG-CUS-18).
 - `dang-ky/_utils/register-validators.ts` + `next-path.ts` — email/sđt/mật khẩu
-  biên; `next-path` chống open-redirect (`//evil.com`, `http://evil.com`).
+  biên; độ dài mật khẩu đo trên giá trị thật gửi lên, không trim (BUG-CUS-20);
+  `next-path` chống open-redirect (`//evil.com`, `http://evil.com`).
 - `_utils/format.ts` các route — định dạng VND (làm tròn, dấu phân cách), giờ.
 
 **Store (`src/global-states/*-store.ts`)**
 - SSR-safety: tạo store **không** đọc `window`/`localStorage` lúc khởi tạo.
 - `session-store.hydrate` chỉ chạy trong `useEffect`, validate hồ sơ hỏng.
 - `booking-form-store`: validate + clear lỗi; `startSearch()` trả field lỗi đúng
-  (`origin/destination/date`); double-submit không tạo 2 đơn.
+  (`origin/destination/date`); double-submit không tạo 2 đơn; **tìm chuyến mới
+  phải `resetFilters()` của `search-filters-store`** (BUG-CUS-16).
 - `search-filters-store`, `trips-store`, `booking-detail-store`: giữ nguyên dữ
-  liệu khi refetch lỗi; reset đúng lúc.
+  liệu khi refetch lỗi; reset đúng lúc; `goToPage` kẹp biên ≥ 1 (BUG-CUS-19).
+
+**Dọn dữ liệu phiên (PII) — bắt buộc khi logout/đổi tài khoản**
+- Đăng xuất phải dọn **mọi** nơi giữ dữ liệu phiên: `profile-store`,
+  `trips-store`, `booking-detail-store` (`reset()`) **và cache react-query**
+  (`getQueryClient().clear()` / key gắn id user) — gom trong `resetSessionStores`
+  (`src/global-states/reset-stores.ts`). Thiếu bất kỳ nơi nào ⇒ lộ tên/SĐT/địa
+  chỉ/mã đặt chỗ sang guest hoặc tài khoản kế tiếp (BUG-CUS-09/10/14/15).
+- Guard hydrate theo **danh tính tài khoản** (`ownerId`), không chỉ `savedAt > 0`,
+  để tài khoản mới không nhận dữ liệu tài khoản cũ (BUG-CUS-09).
+- `booking-detail-store.cancelFlow` (rời màn) phải xoá `values`/`selectedSeats`.
+- Store dữ liệu phiên phải **có `reset()`** và phải được gọi khi phiên kết thúc;
+  test phải dựng tình huống "store/cache còn dữ liệu user A → logout → user B".
+
+**Guard điều hướng**
+- `use-guest-guard`/`GuestGuard` (màn auth) và `use-require-auth`/`RequireAuth`
+  (màn CUSTOMER: `/chuyen-cua-toi`, `/ho-so`, `/dat-cho-thanh-cong`): chờ `ready`
+  rồi mới quyết định; guest vào màn CUSTOMER ⇒ `replace` sang
+  `/dang-nhap?next=<path+query hiện tại>` (BUG-CUS-11).
+- Form auth (`login-store`/`register-store`): sau submit thành công phải giữ
+  `loading` **tới khi điều hướng xong** và có guard re-entrancy để chặn
+  double-submit trong khoảng chờ (BUG-CUS-13).
 
 **Lớp API**
 - `api/interceptor.ts` — envelope có `code`: `0` → unwrap `wsResponse`; khác `0`
   → `ApiError(code,message)`; body **không** có `code` → trả nguyên (raw).
   Nhánh 401: chỉ refresh khi có `_retry === false` **và** có `refreshToken` trong
   storage; refresh fail → xoá 2 token + `clearSession()`; **không được** refresh
-  vô hạn (guard `_retry`), **không** refresh khi thiếu refresh token.
+  vô hạn (guard `_retry`), **không** refresh khi thiếu refresh token. **401 khi
+  thiếu refresh token (hoặc đã retry mà vẫn 401) phải xoá token + `clearSession()`**
+  để không kẹt UI "đang đăng nhập" với token chết (BUG-CUS-17).
 - `api/client/base.ts` — `API_BASE_URL` đọc env; chỉ nơi đây đọc
   `process.env`; `CLIENT_CONFIG` timeout 15s.
 - Endpoint: mọi hàm phải có hậu tố `API`, body bọc `wrapRequest`, chọn đúng
