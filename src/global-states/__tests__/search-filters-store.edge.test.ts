@@ -34,7 +34,7 @@ describe("search-filters-store — biên bổ sung", () => {
     expect(useSearchFiltersStore.getState().timeFrom).toBe(100 - MIN_GAP);
   });
 
-  it.fails(
+  it(
     "BUG-CUS-08: setTimeFrom(NaN) phải kẹp về 0 thay vì lưu NaN",
     () => {
       useSearchFiltersStore.getState().setTimeFrom(Number.NaN);
@@ -42,7 +42,7 @@ describe("search-filters-store — biên bổ sung", () => {
     },
   );
 
-  it.fails(
+  it(
     "BUG-CUS-08: setTimeTo(NaN) phải kẹp về MAX_TIME thay vì lưu NaN",
     () => {
       useSearchFiltersStore.getState().setTimeTo(Number.NaN);
