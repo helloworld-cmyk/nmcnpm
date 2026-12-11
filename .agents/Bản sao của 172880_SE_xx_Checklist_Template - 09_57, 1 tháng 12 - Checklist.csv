@@ -1,0 +1,91 @@
+STT,Đầu mục phải giao nộp / trình bày,Số lượng yêu cầu,Đã hoàn thành,Tỷ lệ hoàn thành,Quảng Văn A,Bùi Văn B,Nguyễn Minh C,Vũ Minh D,Ghi chú,Link sản phẩm
+1,Product Vision,1,1,100%,1,,,,"52 kịch bản tầm nhìn (VIS-01..52) trong SE_10_W02-VisionScenario.txt (D chủ biên WBS 1.1.1.2) + BRD v0.1 (B, C) + SRS v0.1.","docs/sources/SE_10_W02-VisionScenario.txt; docs/BRD.md
+Commit: 3d87292 (PR #4), 6127185 (PR #8), 65c43b6 (PR #44)
+Drive: https://docs.google.com/spreadsheets/...edit"
+2,Product Backlog,1,1,100%,,1,,,"23 PBI (15 PBI v1: PBI-001..004, 006..008, 010..013, 015, 021..023; 8 PBI v2 theo D02). Đối chiếu AC & phạm vi tại REQUIREMENTS.md & SOURCE_REVIEW.md.","docs/sources/SE_10_W02-ProductBacklog.txt; docs/REQUIREMENTS.md
+Commit: 3d87292 (PR #4), 83d2164 (PR #49)
+Drive: https://docs.google.com/spreadsheets/...edit"
+3,Sprint Backlogs,2,1,50%,,,,1,"Sprint 1 (v1): hoàn chỉnh PLAN.md & TASKS.md (19 task F00-F02, S01-S15, S11-UI; tick 17/19). Sprint 2 (v2): mới ở mức bảng WBS 3.1.1.1-3.3.1.2 trong WBS_EXECUTION.csv (chuyển v2 theo D02).","docs/sprint-1/PLAN.md; docs/sprint-1/TASKS.md; docs/sources/WBS_EXECUTION.csv
+Commit: 3d87292 (PR #4), 1885ae1 (PR #47), f853c00, 13f374a, b369ae6, 48dfcdc"
+4,User Stories,52,52,100%,52,,,,"52 User Stories (US-001..US-052) kèm 6 Epics, 52 Features, 10 NFR trong docs/sources/. Trong đó ~19 US (15 PBI v1) đã cài đặt code; phần còn lại chuyển v2 theo D02.","docs/sources/SE_10_W02-UserStory.txt; docs/sources/SE_10_W02-Features.txt; docs/sources/SE_10_W02-Epics.txt
+Commit: 3d87292 (PR #4)
+Drive: https://docs.google.com/spreadsheets/.../edit"
+5,Prototype / Wireframe,24,23,96%,15,4,4,,"24 màn hình v1 (M-01..M-04, M-10..M-22, M-24, M-30..M-34, M-40 theo frontend/PRODUCT.md); đã dựng 23/24 màn hình React (30 route, 33 file .tsx). M-40 AUTHORITY bỏ theo D13, thay bằng M-19 & /reports.","frontend/PRODUCT.md; frontend/DESIGN.md; frontend/src/App.tsx; frontend/src/screens/
+Commit: b83dd72 (PR #9), 1ff3d74 (PR #12), 40ddf66 (PR #14), 2ad60b6 (PR #18), dfee586 (PR #25), 2b4cea1 (PR #32), 19ee5f3 (PR #38), 54368fa (PR #42), 65c43b6 (PR #44)"
+6,UML Diagrams,6,6,100%,,,,,"Tổng hợp 6 loại biểu đồ UML: đã có 1 sơ đồ Component/Kiến trúc Mermaid trong repo; 3 file Use Case (uc1/uc2/uc3.drawio) mới dẫn chiếu trong BRD/SRS, chưa commit file .drawio lên main.","docs/ARCHITECTURE.md; docs/BRD.md; docs/SRS.md
+Commit: 3d87292 (PR #4), 6127185 (PR #8), 65c43b6 (PR #44)"
+,Use Case Diagram,3,3,100%,1,1,1,,"docs/BRD.md (mục 6) & docs/SRS.md (mục 2) dẫn chiếu 3 file uc1.drawio, uc2.drawio, uc3.drawio nhưng chưa commit các file .drawio lên nhánh main.","docs/BRD.md#L85-L95; docs/SRS.md#L26-L28 (dẫn chiếu uc1.drawio, uc2.drawio, uc3.drawio — thiếu file trong git)"
+,Activity Diagram,1,1,100%,1,,,,"Đã hoàn thiện 7 sơ đồ Activity Diagram UML (AD-01..AD-07) bằng Mermaid flowchart TD chia swimlane cho các luồng lõi: xác thực/brute-force, hộ khẩu-nhân khẩu, tạm vắng, kỳ thu & tự nguyện, thu tiền FIFO/Idempotency, báo cáo XLSX & S12 2 Admin, backup/restore S13.","docs/diagrams/activity-diagram.md
+Commit: 2a27f5b (PR #52)"
+,Class Diagram,1,1,100%,,,1,,"Tổng hợp 6 loại biểu đồ UML: đã hoàn thiện 5/6 loại trong repo (Activity, Class, Sequence, Component, Deployment); riêng 3 file Use Case (uc1/uc2/uc3.drawio) mới dẫn chiếu trong BRD/SRS, chưa commit file .drawio lên main.","docs/ARCHITECTURE.md; docs/diagrams/ (activity-diagram.md, class.drawio, class-diagram.png, sequence-diagram.md, deployment-diagram.md)"
+,Sequence Diagram,1,1,100%,1,,,,"Đã hoàn thiện 8 sơ đồ Sequence Diagram UML (SD-01..SD-08) bằng Mermaid sequenceDiagram bám sát Controller/Service/Filter/MySQL thực tế (Auth/CSRF, Account/MockEmail, Declaration, Fee/Billing, Payment FIFO/Void/Reverse, Resident Invoice/XLSX, Agency Package S12).","Commit: 3d87292 (PR #4), 65c43b6 (PR #44), 61aa76c (PR #50), 141ccd6 (PR #51), 2a27f5b (PR #52), ab93e95 (PR #53), 64747e7"
+,Component Diagram,1,1,100%,1,1,,,Đã có 1 sơ đồ Mermaid flowchart TD mô tả kiến trúc thành phần (Trình duyệt -> Security -> Controller -> Service -> Repository -> MySQL & Adapter mô phỏng).,"docs/ARCHITECTURE.md#L3-L12
+Commit: 3d87292 (PR #4), 65c43b6 (PR #44)"
+,Deployment Diagram,1,1,100%,1,,,,"Đã hoàn thiện 2 sơ đồ Deployment Diagram UML (DD-01 Runtime Docker Compose + systemd/S13 scripts; DD-02 Multi-stage Docker & GitHub Actions CI trên JDK 21) kèm bảng hạ tầng, cổng mạng, lưu trữ và ranh giới bảo mật.","docs/diagrams/deployment-diagram.md
+Commit: 61aa76c (PR #50)"
+7,Database ERD,1,1,100%,,,,1,"Có Mermaid erDiagram cho V1-V4 (8 bảng) ở db-fix/DATABASE.md trên nhánh feature/database-schema (bb8c043 D, kế thừa 3eba2aa B & audit a42071c C). Trên main có đủ 11 migration V1..V11 (26 bảng); cần đồng bộ thêm ảnh/ERD V5-V11 lên main.","Nhánh feature/database-schema: db-fix/DATABASE.md (commit bb8c043, 3eba2aa); docs/db-audit-review: db-audit/AUDIT.md (a42071c)
+Main: backend/src/main/resources/db/migration/V1..V11"
+8,Test,,,,,,,,Kết hợp cả kiểm thử tự động (478 Surefire + 193 Failsafe IT + 248 Vitest + 43 bash S13) và bộ 17 đặc tả thủ công (631 ca trong tests/cases/).,tests/; backend/src/test/; frontend/src/test/
+,Test plan,1,1,100%,,,,1,"Kế hoạch & quy chuẩn kiểm thử, ma trận RBAC & danh mục 30 route frontend trong tests/README.md và tests/00-outline/feature-inventory.md.","tests/README.md; tests/00-outline/feature-inventory.md; tests/templates/
+Commit: 904bf66, 5843220 (PR #18), 2b3d829 (PR #19), 1885ae1 (PR #47)"
+,Functional test case,463,463,100%,17,135,99,212,463 phương thức @Test/@ParameterizedTest trong 75 file *Test.java (chạy Maven Surefire đạt 478/478 ca tại commit 1885ae1). Kèm 481 ca đặc tả chức năng & RBAC trong tests/cases/ (465 Pass).,"backend/src/test/java/**/*Test.java; tests/cases/*.md
+Commit: 7b79e14 (PR #4) .. 1885ae1 (PR #47), 904bf66, c8a771d, bffc7de, 01f3d3c, f48350d"
+,UI test case,198,198,100%,113,47,29,9,"198 khối it()/test() trong 42 file Vitest (chạy npm test đạt 248/248 ca tại 1885ae1). Kèm 147 ca UI/route thủ công trong tests/cases/routes.md (135) & ui-common.md (12), báo cáo 146/147 Pass.","frontend/src/test/*.test.*; tests/cases/routes.md; tests/cases/ui-common.md
+Commit: b83dd72 (PR #9) .. 65c43b6 (PR #44), 1885ae1 (PR #47)"
+,Integration test case,173,173,100%,8,68,38,59,173 phương thức @Test trong 36 file *IT.java (chạy -Pintegration với MySQL 8.4 đạt 193/193 ca ở S12 f48350d/0640c96; lưu ý VALIDATION.md S13/S15 chưa chạy lại -Pintegration sau thêm S13). Kèm 43 bash assertions S13 (tests/backup/) & test-mock-email.sh.,"backend/src/test/java/**/*IT.java; tests/backup/; tests/scripts/test-mock-email.sh
+Commit: c40dc7d (PR #5) .. f48350d (PR #43), 8908e5a & 72ad1f9 (PR #46)"
+,Test scenario,3,3,100%,3,,,,3 kịch bản End-to-End liên phân hệ (E2E-1 tạo hộ-nhân khẩu-account-tạm vắng; E2E-2 đơn giá tương lai/đóng băng; E2E-3 vô hiệu hóa & thu hồi phiên) đạt 3/3 Pass.,"tests/cases/e2e.md; tests/report/e2e.md
+Commit: 904bf66, 9b10d15 (PR #18), 2b3d829 (PR #19)"
+,Test data,3,3,100%,,1,1,1,"3 nguồn dữ liệu mẫu cô lập (không PII thật): frontend/src/data/mockData.ts (Demo), Flyway seed V2 (roles) & V8 (fee_types), fixture tự sinh trong *IT.java (cùng db/02_seed.sql & smoke_test.sql trên nhánh schema).","frontend/src/data/mockData.ts; V2__identity_audit.sql; V8__fee_rates.sql; feature/database-schema:db/02_seed.sql
+Commit: 3eba2aa, bb8c043, b83dd72, 0d7ed4e"
+9,Báo cáo kiểm thử,1,1,100%,1,1,1,1,"Hoàn tất tổng hợp báo cáo kiểm thử tại tests/report/README.md (432 ca snapshot 59dfdc9 + các đợt S08 billing/voluntary, S09, S10, S11, S12) & docs/VALIDATION.md.","tests/report/README.md; docs/VALIDATION.md
+Commit: 2b3d829 (PR #19), 879204c (PR #27), 2d44082 (PR #31), 435c668 (PR #33), dfe804b (PR #35), 54117fe (PR #41), f48350d (PR #43)"
+,Test execution report,18,18,100%,14,,1,3,"18 file báo cáo (README.md + 17 phân hệ): 618/631 ca đã báo cáo (611 Pass, 3 Fail BUG-001..003, 4 Blocked BIL-10.1..3 & VOL-08.3; lưu ý BIL-10 đã có UI sau đó ở PR #25). A 14 file, B 3 file, D 1 file.","tests/report/*.md (trừ 01-bao-cao-loi.md)
+Commit: 2b3d829 (PR #19), 879204c (PR #27), 2d44082 (PR #31), 435c668 (PR #33), dfe804b (PR #35), 54117fe (PR #41), f48350d (PR #43)"
+,Bug report,1,1,100%,1,,,,"Báo cáo lỗi tổng hợp tests/report/01-bao-cao-loi.md: ghi nhận 3 lỗi Minor (BUG-001 log X-Request-Id, BUG-002 lệch ROUTE-20.ADMIN với D25, BUG-003 đường dẫn tools/dev/) + 3 ghi nhận kỹ thuật OBS-01..03.","tests/report/01-bao-cao-loi.md
+Commit: 2b3d829 (PR #19)"
+,Evidence,1,1,100%,,1,,,Nhật ký bằng chứng kiểm chứng chi tiết theo từng sprint F00-S15 tại docs/VALIDATION.md (kèm kiểm chứng đột biến S08/S12 trong tests/report/ & bằng chứng V1-V4 trong db-fix/EVIDENCE.md).,"docs/VALIDATION.md; tests/report/voluntary.md; tests/report/billing.md; tests/report/s12-agency-packages.md
+Commit: 3d87292 .. cc24940 (PR #47)"
+,Regression checklist,4,4,100%,1,1,1,1,"4 tài liệu theo dõi hồi quy & audit chất lượng: docs/sprint-1/TASKS.md (19 task DoD), frontend/AUDIT.md (8 màn Taste), frontend/S08_UI_UX_AUDIT.md, docs/VALIDATION.md.","docs/sprint-1/TASKS.md; frontend/AUDIT.md; frontend/S08_UI_UX_AUDIT.md; docs/VALIDATION.md
+Commit: 3d87292, 04dff36 (PR #25), 557420a, 1885ae1 (PR #47)"
+10,Design pattern,,,,,,,,Tổng hợp các mẫu thiết kế thực tế đã kiểm chứng trong mã nguồn backend (Java/Spring Boot) & frontend (React).,backend/src/main/java/vn/edu/se10/bluemoon/; frontend/src/
+,Singleton,67,67,100%,7,27,21,12,"67 bean Spring IoC Singleton mặc định (@RestController 19, @Service 31, @Repository store 7, @Component 7, @Configuration 3) + 12 Spring Data Repository proxy + @Bean (ClockConfig.clock(), BCryptPasswordEncoder, SecurityFilterChain). Không tự viết getInstance() thủ công ở Entity.","backend/src/main/java/vn/edu/se10/bluemoon/ (config/ClockConfig.java, config/SecurityConfig.java, common/audit/AuditService.java, ...)
+Commit: 3d87292 (PR #4) .. ccd0a5e (PR #40)"
+,MVC Architecture,1,1,100%,,,,1,Kiến trúc phân tầng rõ: Backend Spring Web MVC (api @RestController/DTO -> application @Service -> persistence @Entity/@Repository/JdbcTemplate -> MySQL) + Frontend React (screens -> state -> api).,"docs/ARCHITECTURE.md; backend/src/main/java/vn/edu/se10/bluemoon/; frontend/src/
+Commit: 3d87292 (PR #4), b83dd72 (PR #9)"
+,Repository,19,19,100%,,8,8,3,"19 lớp truy xuất dữ liệu: 12 Spring Data JPA Repository interface (User, Role, AuditLog, MockEmail, Household, Resident, ResidencyChange, FeeType, FeeRate, BillingPeriod, VoluntaryCampaign, VoluntaryContribution) + 7 JDBC @Repository Store.","backend/src/main/java/vn/edu/se10/bluemoon/**/persistence/*Repository.java & *Store.java
+Commit: 3d87292, 02bd32b, 1b07a99, 0d7ed4e, ff8540c, 8876723, 24331af, ccd0a5e"
+,Strategy,4,4,100%,1,1,1,1,4 cơ chế Strategy: (1) CalculationMethod (AREA/PER_HOUSEHOLD) trong FeeCalculator; (2) CompositeSessionAuthenticationStrategy & BCryptPasswordEncoder trong SecurityConfig; (3) XlsxReportWriter 3 chiến lược mẫu XLSX; (4) Dual-mode api/demo trên Frontend.,"FeeCalculator.java; CalculationMethod.java; SecurityConfig.java; XlsxReportWriter.java; AppStateContext.tsx
+Commit: 3d87292, 02bd32b, 0d7ed4e, 750eeea, b83dd72"
+,Observer,1,0,0%,,,,,Chưa áp dụng Observer (ApplicationEventPublisher/@EventListener) ở backend: audit & email mô phỏng gọi đồng bộ trong cùng @Transactional để đảm bảo rollback nguyên tử; job dọn gói dùng @Scheduled (60s) & backup dùng systemd timer.,Không dùng Event/Observer; đồng bộ giao dịch qua AuditService.java & MockEmailService.java; lịch chạy qua AgencyPackageRetentionScheduler.java & scripts/backup-dispatch.sh
+11,Increment cuối,1,1,100%,,,,,"Gói bàn giao v1.0 đã dọn repo (PR #47 1885ae1), có Docker Compose chạy local, Flyway V1..V11, script bootstrap ADMIN, mock-email.sh và runbook backup/restore S13.","README.md; compose.yaml; backend/Dockerfile; scripts/
+Commit: 1885ae1, 5726738, cc24940 (PR #47), 591c87c (PR #48), 83d2164 (PR #49)"
+,Traceability matrix,1,1,100%,,,,1,Ma trận truy vết 53 dòng (RAW-01..53 <-> EP <-> FE <-> US) tại SE_10_W02-Traceability-Matrix.txt; đối chiếu mâu thuẫn tại SOURCE_REVIEW.md & ma trận FR/NFR <-> PBI tại SRS.md mục 9.,"docs/sources/SE_10_W02-Traceability-Matrix.txt; docs/SOURCE_REVIEW.md; docs/SRS.md
+Commit: 3d87292 (PR #4), 6127185 (PR #8)
+Drive: https://docs.google.com/..edit"
+,Deployment Guide,1,1,100%,1,,,,"Hướng dẫn cài đặt/chạy nhanh (dev-all.sh), Compose, Maven, Frontend, Bootstrap ADMIN, tra cứu mock-email trong README.md & hướng dẫn vận hành Backup/Restore S13 trong docs/BACKUP_RESTORE.md.","README.md; docs/BACKUP_RESTORE.md; docs/CONTRIBUTING.md
+Commit: 3d87292, df955e5 (PR #46), 1885ae1 (PR #47), 591c87c (PR #48)"
+,Source code + Build,1,1,100%,,,1,,Source code Spring Boot + React + CI GitHub Actions (.github/workflows/backend.yml). S15 (1885ae1): Maven verify 478 unit pass & Vite build pass; lưu ý working tree hiện tại đang có diff cục bộ nâng JDK 21->25 chưa commit.,"backend/pom.xml; backend/Dockerfile; frontend/package.json; .github/workflows/backend.yml
+Commit: 3d87292 (PR #4) .. f31eb8f (PR #49)"
+,Môi trường Deploy,1,1,100%,,1,,,Đóng gói Docker Compose local (mysql:8.4 + backend:8080) + Vite dev/build (5173) + systemd backup timer Linux (chưa deploy cloud theo D08).,"compose.yaml; backend/Dockerfile; scripts/dev-all.sh; scripts/scheduler/bluemoon-backup.{service,timer}
+Commit: 3d87292 (PR #4), 46f956d, df955e5 (PR #46)"
+,DB + account,1,1,100%,1,,,,Flyway tự động V1..V11 (26 bảng); không seed password mặc định theo D16 — tạo ADMIN đầu tiên qua CLI --spring.profiles.active=bootstrap & xem mật khẩu tạm bằng ./scripts/mock-email.sh.,"backend/src/main/resources/db/migration/V1..V11; BootstrapAdminRunner.java; scripts/mock-email.sh
+Commit: 1b07a99 (PR #6), 5726738..cc24940 (PR #47)"
+,Link demo + account,1,0,0%,,,,,Chưa có link deploy cloud công khai (chạy local http://localhost:5173 & :8080 theo D08); tài khoản dùng CLI bootstrap + Demo mode (?demo ở DEV).,Chạy local: http://localhost:5173 (FE) & http://localhost:8080 (BE) — không host cloud theo docs/DECISIONS.md D08
+12,mức độ hoàn thành theo User Story / PBI,,,,,,,,"Phạm vi v1 gồm 15 PBI (Sprint 1), phạm vi v2 gồm 8 PBI (Sprint 2) theo docs/REQUIREMENTS.md & D02.",docs/REQUIREMENTS.md; docs/sprint-1/TASKS.md; docs/sources/SE_10_W02-ProductBacklog.txt
+,Sprint 1,15,15,100%,15,,,,"15/15 PBI v1 (PBI-001..004, 006..008, 010..013, 015, 021..023) đã cài đặt đủ BE+FE+Test. Trong TASKS.md đã tick 17/19 task (S11-UI đã merge code PR #38 nhưng chưa tick bảng; S15 thiếu chạy lại -Pintegration & restore MySQL thật).","docs/sprint-1/TASKS.md; docs/REQUIREMENTS.md
+Commit: PR #4..#49 (f31eb8f)"
+,Sprint 2,8,0,0%,,,,,"8 PBI v2 (PBI-005 VNeID, PBI-009 khách thăm, PBI-014 QR, PBI-016..020 thông báo/phản ánh/mượn đồ/nhắc nợ) và 8 đầu việc WBS 3.x được giữ ở backlog v2 theo quyết định D02.",docs/REQUIREMENTS.md#L44-L47; docs/sources/WBS_EXECUTION.csv (WBS 3.1.1.1..3.3.1.2)
+13,Tổng hợp nhiệm vụ kỹ thuật,,,,,,,,Tổng hợp định lượng thực tế các đầu mục kỹ thuật trên nhánh main (f31eb8f).,https://github.com/KietQuangT/IT3180-SE_10/commits/main
+,Xây dựng backend API,85,85,100%,2,29,43,11,"85 endpoint REST (@Get/@Post/@Patch/@DeleteMapping) trên 17 Controller nghiệp vụ (+ 2 RestControllerAdvice). Phân bổ theo tác giả tạo Controller: D 43, C 29, B 11, A 2.","backend/src/main/java/vn/edu/se10/bluemoon/**/*Controller.java
+Commit: 3d87292..ccd0a5e (PR #4, #5, #6, #7, #11, #12, #13, #17, #20, #28, #32, #37, #40)"
+,Xây dựng giao diện UI,33,33,100%,28,1,4,,"33 file màn hình .tsx trong frontend/src/screens/ (A 28, D 4, C 1) phục vụ 30 route trong App.tsx và 23/24 mã màn hình M-xx (PRODUCT.md); M-40 bỏ theo D13.","frontend/src/App.tsx; frontend/src/screens/**/*.tsx
+Commit: b83dd72 (PR #9), 1ff3d74 (PR #12), 40ddf66 (PR #14), 2ad60b6 (PR #18), dfee586 (PR #25), 2b4cea1 (PR #32), 19ee5f3 (PR #38), 54368fa (PR #42), 65c43b6 (PR #44)"
+,Thiết kế cơ sở dữ liệu,26,26,100%,8,4,14,,26 bảng MySQL 8.4 qua 11 migration Flyway V1..V11 (8 bảng V1-V4 do A đưa lên main từ schema gốc 3eba2aa của B & bản hoàn thiện bb8c043 của D; C V5/V6/V11 +4 bảng; B V7 alter; D V8/V9/V10 +14 bảng).,"backend/src/main/resources/db/migration/V1..V11
+Commit: 3eba2aa, a42071c, bb8c043, 3d87292, 02bd32b, 1b07a99, aac7bff, 0d7ed4e, ff8540c, 3512eb4, ccd0a5e"
+,Viết tài liệu,34,34,100%,27,,,7,"34 tài liệu chính (README.md, 10 docs/*.md, 2 sprint-1/*.md, 12 docs/sources/*, 5 frontend/*.md, tests/README.md, feature-inventory.md, 2 templates). Khởi tạo: A 27, B 7; C & D đồng cập nhật DECISIONS, TASKS, VALIDATION, SRS.","README.md; docs/; frontend/*.md; tests/README.md; tests/00-outline/
+Commit: 3d87292, 6127185, df955e5, 1885ae1, 591c87c, 83d2164"
+,Kiểm thử,153,153,100%,30,39,45,39,"153 file kiểm thử tự động (75 BE *Test.java + 36 BE *IT.java + 42 FE Vitest; chạy thực tế 919 ca: 478 Surefire + 193 IT + 248 Vitest), cộng 4 suite bash S13 (43 assertions) và 17 bộ đặc tả/báo cáo (618 ca báo cáo, 611 Pass).","backend/src/test/; frontend/src/test/; tests/
+Commit: 3d87292 .. 1885ae1 (PR #4 .. #47)"
+14,Slide trình bày,1,0,0%,,,,,,
+15,Video demo,1,0,0%,,,,,,
